@@ -1,0 +1,39 @@
+# 目标追踪配置示例
+
+tracking:
+  # 追踪器类型: 'kalman' 或 'sort'
+  type: 'kalman'
+  
+  # 追踪器参数
+  args:
+    # 无匹配时保留轨迹的最大帧数
+    max_age: 3
+    
+    # 确认轨迹所需的最小匹配数
+    min_hits: 3
+    
+    # 关联阈值 (for kalman tracker: distance threshold; for sort tracker: IoU threshold)
+    dist_threshold: 2.0  # 用于kalman tracker
+    iou_threshold: 0.3   # 用于sort tracker
+    
+  # 可视化选项
+  visualization:
+    # 是否保存可视化结果
+    save_vis: true
+    
+    # 是否实时显示
+    real_time_display: false
+    
+    # 颜色方案: 'by_id' 或 'fixed'
+    color_scheme: 'by_id'
+    
+  # 输出选项
+  output:
+    # 是否保存数值结果
+    save_npy: true
+    
+    # 是否保存轨迹历史
+    save_trajectory: true
+    
+    # 输出格式
+    format: 'npy'  # 'npy', 'txt', 'json'
